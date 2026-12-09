@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import clientRoutes from "./routes/clientRoutes.js";
+import requestRoutes from "./routes/requestRoutes.js";
 dotenv.config();
 
 const app = express();
@@ -11,13 +12,14 @@ app.use(express.json());
 
 app.use(cors());
 app.use("/api/clients", clientRoutes);
+app.use("/api/requests", requestRoutes);
 
 async function startServer() {
   try {
     await mongoose.connect(process.env.MONGO_URL);
     console.log("mongodb connected");
     app.listen(process.env.PORT, () => {
-      console.log(`Server started: http://localhost:${PORT}`);
+      console.log(`Server started: http://localhost:${process.env.PORT}`);
     });
   } catch (error) {
     console.error(error);
