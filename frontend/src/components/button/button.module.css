@@ -1,0 +1,13 @@
+.btn__container {
+	display: flex;
+	justify-content: flex-end;
+
+	margin: 10px;
+}
+.btn {
+	padding: 5px 10px;
+	border-radius: 5px;
+
+	color: white;
+	background-color: blue;
+}

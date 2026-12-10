@@ -1,0 +1,36 @@
+.header {
+	position: relative;
+	padding-bottom: 12px;
+}
+.header__title {
+	display: flex;
+	justify-content: space-between;
+
+	padding: 15px 10px;
+}
+.header__title__left {
+	font-size: 25px;
+}
+.header__title__right {
+	padding: 5px 10px;
+	border-radius: 15px;
+	background-color: rgba(62, 147, 62, 0.34);
+
+	font-size: 16px;
+	color: rgb(81, 182, 81);
+}
+.header__menu {
+	display: flex;
+	justify-content: flex-start;
+}
+.title__menu {
+	margin-right: 10px;
+}
+
+.header__menu {
+	display: flex;
+	justify-content: flex-start;
+	margin: 0 10px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid grey;
+}

@@ -1,0 +1,13 @@
+.container {
+	display: flex;
+	justify-content: center;
+}
+.form__container {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+.btn__send {
+	margin: 10px;
+	padding: 5px;
+}

@@ -1,0 +1,66 @@
+th,
+td {
+	border: 1px solid #ccc; /* Задаем сплошную серую рамку толщиной 1px */
+	padding: 10px; /* Добавляем внутренние отступы, чтобы текст не прилипал */
+	text-align: left; /* Выравниваем текст по левому краю */
+}
+
+th {
+	background-color: #f2f2f2; /* Выделяем шапку таблицы светло-серым фоном */
+	font-weight: bold; /* Делаем текст в шапке жирным */
+	text-align: center; /* Выравниваем текст по центру*/
+}
+.btn__edit {
+	margin: 5px 0;
+	padding: 3px;
+}
+.btn__delete {
+	padding: 3px;
+}
+
+.new {
+	margin: 0 10px;
+	padding: 5px 10px;
+	white-space: nowrap;
+
+	border-radius: 15px;
+	background-color: rgb(201, 228, 247);
+
+	color: rgb(0, 126, 253);
+	font-weight: bolder;
+}
+
+.in_progress {
+	margin: 0 10px;
+	padding: 5px 10px;
+	white-space: nowrap;
+
+	border-radius: 15px;
+	background-color: rgb(243, 219, 211);
+
+	color: rgb(116, 62, 44);
+	font-weight: bolder;
+}
+
+.done {
+	margin: 0 10px;
+	padding: 5px 10px;
+	white-space: nowrap;
+
+	border-radius: 15px;
+	background-color: rgb(204, 248, 220);
+
+	color: rgb(13, 141, 60);
+	font-weight: bolder;
+}
+.canceled {
+	margin: 0 10px;
+	padding: 5px 10px;
+	white-space: nowrap;
+
+	border-radius: 15px;
+	background-color: rgb(224, 235, 228);
+
+	color: grey;
+	font-weight: bolder;
+}
