@@ -1,20 +1,26 @@
-import styles from "./app.module.css";
-import { Header } from "./components/header/Header";
-import { LeadsTable } from "./components/leadsTable/LeadsTable";
-import { Stats } from "./components/stats/Stats";
-import { Loader } from "./components/loader/Loader";
-import { Button } from "./components/button/Button";
+import { MainPage } from "./pages/MainPage";
+import { Routes, Route } from "react-router-dom";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { RegisterPage } from "./pages/RegisterPage";
+import { AuthPage } from "./pages/AuthPage";
+import { LeadsPage } from "./pages/LeadsPage";
+import { LeadItemPage } from "./pages/LeadItemPage";
+import { ProfilePage } from "./pages/ProfilePage";
+import { ClientsPage } from "./pages/ClientsPage";
 
 export function App() {
 	return (
-		<div className={styles.main__container}>
-			<Header />
-			<Loader />
-			<Stats />
-			<Button name={"+ Новая задача"} />
-			{/* <LeadsTable /> */}
-			<NotFoundPage />
-		</div>
+		<>
+			<Routes>
+				<Route path="/" element={<MainPage />} />
+				<Route path="/register" element={<RegisterPage />} />
+				<Route path="/auth" element={<AuthPage />} />
+				<Route path="/leads" element={<LeadsPage />} />
+				<Route path="/clients" element={<ClientsPage />} />
+				<Route path="/leads/:id" element={<LeadItemPage />} />
+				<Route path="/profile" element={<ProfilePage />} />
+				<Route path="*" element={<NotFoundPage />} />
+			</Routes>
+		</>
 	);
 }

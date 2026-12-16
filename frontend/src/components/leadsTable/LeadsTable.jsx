@@ -3,6 +3,7 @@ import { LeadRow } from "../leadRow/LeadRow";
 
 const leads = [
 	{
+		id: "001",
 		name: "Ольга Свиридова",
 		service: "Дизайн",
 		status: "new",
@@ -10,6 +11,7 @@ const leads = [
 		created_at: "12.10.2026",
 	},
 	{
+		id: "002",
 		name: "Ирина Петрова",
 		service: "Дизайн",
 		status: "new",

@@ -1,3 +1,5 @@
+import { Header } from "../components/header/Header";
+
 export function ClientsPage() {
-	return <div>ClientsPage</div>;
+	return <Header />;
 }
