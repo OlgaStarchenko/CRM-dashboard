@@ -1,3 +1,5 @@
+import { AuthForm } from "./../components/form/authForm/AuthForm";
+
 export function AuthPage() {
-	return <div>AuthPage</div>;
+	return <AuthForm />;
 }
