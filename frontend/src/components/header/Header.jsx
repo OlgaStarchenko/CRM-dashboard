@@ -1,4 +1,5 @@
 import styles from "./header.module.css";
+import { NavLink } from "react-router-dom";
 
 export function Header() {
 	return (
@@ -10,11 +11,50 @@ export function Header() {
 				</h2>
 			</div>
 
-			<div className={styles.header__menu}>
-				<h3 className={styles.title__menu}>Обзор</h3>
-				<h3 className={styles.title__menu}>Заявки</h3>
-				<h3 className={styles.title__menu}>Клиенты</h3>
-				<h3 className={styles.title__menu}>Профиль</h3>
+			<div>
+				<ul className={styles.header__menu}>
+					<li>
+						<NavLink
+							to="/"
+							end
+							className={({ isActive }) =>
+								isActive ? styles.active : styles.link
+							}
+						>
+							Обзор
+						</NavLink>
+					</li>
+					<li>
+						<NavLink
+							to={"/leads"}
+							className={({ isActive }) =>
+								isActive ? styles.active : styles.link
+							}
+						>
+							Заявки
+						</NavLink>
+					</li>
+					<li>
+						<NavLink
+							to={"/clients"}
+							className={({ isActive }) =>
+								isActive ? styles.active : styles.link
+							}
+						>
+							Клиенты
+						</NavLink>
+					</li>
+					<li>
+						<NavLink
+							to={"/profile"}
+							className={({ isActive }) =>
+								isActive ? styles.active : styles.link
+							}
+						>
+							Профиль
+						</NavLink>
+					</li>
+				</ul>
 			</div>
 		</div>
 	);

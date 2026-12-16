@@ -23,14 +23,22 @@
 	display: flex;
 	justify-content: flex-start;
 }
-.title__menu {
-	margin-right: 10px;
-}
 
 .header__menu {
 	display: flex;
 	justify-content: flex-start;
 	margin: 0 10px;
 	padding-bottom: 10px;
-	border-bottom: 1px solid grey;
+	border-bottom: 1px solid #ccc;
+}
+.link {
+	color: white;
+	text-decoration: none;
+	margin-right: 10px;
+}
+
+.active {
+	color: rgb(137, 137, 137);
+	text-decoration: none;
+	margin-right: 10px;
 }
