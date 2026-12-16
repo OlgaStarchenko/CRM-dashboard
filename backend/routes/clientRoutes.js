@@ -4,7 +4,9 @@ import { Client } from "../models/Client.js";
 const router = express.Router();
 router.get("/", async (req, res) => {
   try {
-    const clients = await Client.find();
+    const clients = await Client.find({
+      userId: req.user._id,
+    });
     res.json(clients);
   } catch (error) {
     res.status(500).json({
@@ -23,7 +25,12 @@ router.post("/", async (req, res) => {
       });
     }
 
-    const client = await Client.create({ name, phone, email });
+    const client = await Client.create({
+      name,
+      phone,
+      email,
+      userId: req.user._id,
+    });
     res.status(201).json(client);
   } catch (error) {
     res.status(500).json({
@@ -34,8 +41,12 @@ router.post("/", async (req, res) => {
 
 router.get("/:id", async (req, res) => {
   try {
-    const id = req.params.id;
-    const client = await Client.findById(id);
+    const filter = {
+      _id: req.params.id,
+      userId: req.user._id,
+    };
+
+    const client = await Client.findOne(filter);
 
     if (!client) {
       return res.status(404).json({
@@ -52,11 +63,15 @@ router.get("/:id", async (req, res) => {
 
 router.patch("/:id", async (req, res) => {
   try {
-    const id = req.params.id;
+    const filter = {
+      _id: req.params.id,
+      userId: req.user._id,
+    };
+
     const { name, phone, email } = req.body;
 
-    const client = await Client.findByIdAndUpdate(
-      id,
+    const client = await Client.findOneAndUpdate(
+      filter,
       { name, phone, email },
       { new: true, runValidators: true },
     );
@@ -76,8 +91,11 @@ router.patch("/:id", async (req, res) => {
 
 router.delete("/:id", async (req, res) => {
   try {
-    const id = req.params.id;
-    const client = await Client.findByIdAndDelete(id);
+    const filter = {
+      _id: req.params.id,
+      userId: req.user._id,
+    };
+    const client = await Client.findOneAndDelete(filter);
 
     if (!client) {
       return res.status(404).json({

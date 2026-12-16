@@ -5,7 +5,10 @@ import { Request } from "../models/Request.js";
 const router = express.Router();
 router.get("/", async (req, res) => {
   try {
-    const requests = await Request.find();
+    const requests = await Request.find({
+      userId: req.user._id,
+    }).populate("clientId", "name phone email");
+
     res.json(requests);
   } catch (error) {
     res.status(500).json({
@@ -23,7 +26,11 @@ router.post("/", async (req, res) => {
         message: "Заполните имя и телефон",
       });
     }
-    const client = await Client.findById(id);
+    const filter = {
+      _id: clientId,
+      userId: req.user._id,
+    };
+    const client = await Client.findOne(filter);
 
     if (!client) {
       return res.status(404).json({
@@ -31,7 +38,12 @@ router.post("/", async (req, res) => {
       });
     }
 
-    const request = await Request.create({ title, description, clientId });
+    const request = await Request.create({
+      title,
+      description,
+      clientId,
+      userId: req.user._id,
+    });
     res.status(201).json(request);
   } catch (error) {
     res.status(500).json({
@@ -42,8 +54,11 @@ router.post("/", async (req, res) => {
 
 router.get("/:id", async (req, res) => {
   try {
-    const id = req.params.id;
-    const request = await Request.findById(id).populate(
+    const filter = {
+      _id: req.params.id,
+      userId: req.user._id,
+    };
+    const request = await Request.findOne(filter).populate(
       "clientId",
       "name phone, email",
     );
@@ -63,14 +78,17 @@ router.get("/:id", async (req, res) => {
 
 router.patch("/:id", async (req, res) => {
   try {
-    const id = req.params.id;
+    const filter = {
+      _id: req.params.id,
+      userId: req.user._id,
+    };
     const { title, description, status } = req.body;
 
-    const request = await Request.findByIdAndUpdate(
-      id,
+    const request = await Request.findOneAndUpdate(
+      filter,
       { title, description, status },
       { new: true, runValidators: true },
-    ).populate("clientId", "name phone, email");
+    ).populate("clientId", "name phone email");
 
     if (!request) {
       return res.status(404).json({
@@ -87,8 +105,11 @@ router.patch("/:id", async (req, res) => {
 
 router.delete("/:id", async (req, res) => {
   try {
-    const id = req.params.id;
-    const request = await Request.findByIdAndDelete(id);
+    const filter = {
+      _id: req.params.id,
+      userId: req.user._id,
+    };
+    const request = await Request.findOneAndDelete(filter);
 
     if (!request) {
       return res.status(404).json({
