@@ -6,16 +6,14 @@ td {
 }
 
 th {
-	background-color: #f2f2f2; /* Выделяем шапку таблицы светло-серым фоном */
+	background-color: rgba(
+		106,
+		102,
+		102,
+		0.553
+	); /* Выделяем шапку таблицы светло-серым фоном */
 	font-weight: bold; /* Делаем текст в шапке жирным */
 	text-align: center; /* Выравниваем текст по центру*/
-}
-.btn__edit {
-	margin: 5px 0;
-	padding: 3px;
-}
-.btn__delete {
-	padding: 3px;
 }
 
 .new {

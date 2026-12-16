@@ -16,8 +16,8 @@ export function LeadRow({ lead }) {
 			<td>{lead.created_at}</td>
 			<td>
 				<div>
-					<Button name={"Редактировать"} />
-					<Button name={"Удалить"} />
+					<Button variant={"edit"} name={"Редактировать"} />
+					<Button variant={"delete"} name={"Удалить"} />
 				</div>
 			</td>
 		</tr>

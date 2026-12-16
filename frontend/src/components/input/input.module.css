@@ -1,0 +1,12 @@
+.div {
+	display: flex;
+	justify-content: space-between;
+}
+.input {
+	margin: 5px 5px;
+	padding: 3px 5px;
+}
+.label {
+	margin: 5px 5px;
+	padding: 3px 5px;
+}
