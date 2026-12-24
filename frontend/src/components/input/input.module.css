@@ -5,6 +5,7 @@
 .input {
 	margin: 5px 5px;
 	padding: 3px 5px;
+	border: 1px solid black;
 }
 .label {
 	margin: 5px 5px;

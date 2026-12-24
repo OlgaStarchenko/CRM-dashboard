@@ -8,7 +8,11 @@
 .form__container {
 	margin-top: 15px;
 }
-
+.client__options {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
 .error__message {
 	color: red;
 	margin-bottom: 10px;

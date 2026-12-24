@@ -1,0 +1,33 @@
+th {
+	border: 1px solid #ccc; /* Задаем сплошную серую рамку толщиной 1px */
+	padding: 10px; /* Добавляем внутренние отступы, чтобы текст не прилипал */
+	text-align: left; /* Выравниваем текст по левому краю */
+}
+td {
+	border-bottom: 1px solid #ccc; /* Задаем серую разделительную линию толщиной 1px */
+	padding: 10px; /* Добавляем внутренние отступы, чтобы текст не прилипал */
+	text-align: left; /* Выравниваем текст по левому краю */
+}
+
+th {
+	background-color: rgba(
+		106,
+		102,
+		102,
+		0.553
+	); /* Выделяем шапку таблицы светло-серым фоном */
+	font-weight: bold; /* Делаем текст в шапке жирным */
+	text-align: center; /* Выравниваем текст по центру*/
+}
+.row__btn {
+	display: flex;
+	justify-content: center;
+	padding: 10px;
+}
+.error__message__container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	color: red;
+}

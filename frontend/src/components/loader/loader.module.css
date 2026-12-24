@@ -1,23 +1,33 @@
-.loader {
+.light,
+.dark {
 	position: fixed;
 	top: 30%;
 	left: 50%;
 	transform: translate(-50%, -50%);
 	width: 25px;
 	height: 25px;
-	border:
-		5px solid,
-		white;
+	border: 5px solid;
 	border-radius: 50%;
 	border-left-color: transparent;
-	animation: loader 1s infinite;
+	animation: loader 1s linear infinite;
+}
+
+.light {
+	border-color: #222222;
+	border-left-color: transparent;
+}
+
+.dark {
+	border-color: #ffffff;
+	border-left-color: transparent;
 }
 
 @keyframes loader {
-	0% {
-		transform: rotate(0deg);
+	from {
+		transform: translate(-50%, -50%) rotate(0deg);
 	}
-	100% {
-		transform: rotate(360deg);
+
+	to {
+		transform: translate(-50%, -50%) rotate(360deg);
 	}
 }

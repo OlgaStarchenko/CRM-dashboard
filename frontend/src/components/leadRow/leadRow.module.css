@@ -8,6 +8,9 @@ td {
 	padding: 10px; /* Добавляем внутренние отступы, чтобы текст не прилипал */
 	text-align: left; /* Выравниваем текст по левому краю */
 }
+tr {
+	cursor: pointer;
+}
 
 th {
 	background-color: rgba(
@@ -18,6 +21,9 @@ th {
 	); /* Выделяем шапку таблицы светло-серым фоном */
 	font-weight: bold; /* Делаем текст в шапке жирным */
 	text-align: center; /* Выравниваем текст по центру*/
+}
+.lead__status {
+	text-align: center;
 }
 
 .new {
@@ -44,7 +50,7 @@ th {
 	font-weight: bolder;
 }
 
-.done {
+.completed {
 	margin: 0 10px;
 	padding: 5px 10px;
 	white-space: nowrap;

@@ -1,0 +1,19 @@
+.modal {
+	width: 500px;
+	padding: 24px;
+	background: white;
+	max-height: 90vh;
+	margin: auto;
+}
+.modal::backdrop {
+	background: rgba(0, 0, 0, 0.395);
+}
+.btn__container {
+	display: flex;
+	justify-content: end;
+}
+.title {
+	display: flex;
+	justify-content: center;
+	font-size: 16px;
+}

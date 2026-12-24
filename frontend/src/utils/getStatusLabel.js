@@ -5,7 +5,7 @@ export function getStatusLabel(status) {
 	if (status === "in_progress") {
 		return "В работе";
 	}
-	if (status === "done") {
+	if (status === "completed") {
 		return "Завершена";
 	}
 	return "Отменена";

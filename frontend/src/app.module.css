@@ -1,9 +1,16 @@
 body {
-	height: 500px;
-
-	background-color: rgb(38, 37, 37);
-	border-radius: 10px;
-
-	color: white;
+	margin: 0;
 	font: 1em sans-serif;
+}
+
+.light {
+	background-color: #ffffff;
+	color: #222222;
+	min-height: 100vh;
+}
+
+.dark {
+	background-color: #222222;
+	color: #ffffff;
+	min-height: 100vh;
 }
