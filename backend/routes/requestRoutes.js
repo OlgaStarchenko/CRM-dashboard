@@ -7,7 +7,9 @@ router.get("/", async (req, res) => {
   try {
     const requests = await Request.find({
       userId: req.user._id,
-    }).populate("clientId", "name phone email");
+    })
+      .sort({ createdAt: -1 })
+      .populate("clientId", "name phone email");
 
     res.json(requests);
   } catch (error) {
@@ -19,11 +21,11 @@ router.get("/", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
-    const { title, description, clientId } = req.body;
+    const { title, description, status, clientId } = req.body;
 
     if (!title || !clientId) {
       return res.status(400).json({
-        message: "Заполните имя и телефон",
+        message: "Укажите название заявки и выберите клиента",
       });
     }
     const filter = {
@@ -42,10 +44,13 @@ router.post("/", async (req, res) => {
       title,
       description,
       clientId,
+      status,
       userId: req.user._id,
     });
     res.status(201).json(request);
   } catch (error) {
+    console.error("Ошибка создания заявки:", error);
+
     res.status(500).json({
       message: "Ошибка создания заявки",
     });
@@ -60,7 +65,7 @@ router.get("/:id", async (req, res) => {
     };
     const request = await Request.findOne(filter).populate(
       "clientId",
-      "name phone, email",
+      "name phone email",
     );
 
     if (!request) {

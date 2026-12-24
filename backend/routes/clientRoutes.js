@@ -1,5 +1,6 @@
 import express from "express";
 import { Client } from "../models/Client.js";
+import { Request } from "../models/Request.js";
 
 const router = express.Router();
 router.get("/", async (req, res) => {
@@ -95,6 +96,17 @@ router.delete("/:id", async (req, res) => {
       _id: req.params.id,
       userId: req.user._id,
     };
+
+    const existingRequest = await Request.findOne({
+      clientId: req.params.id,
+      userId: req.user._id,
+    });
+
+    if (existingRequest) {
+      return res.status(400).json({
+        message: "Нельзя удалить клиента, у которого есть заявки",
+      });
+    }
     const client = await Client.findOneAndDelete(filter);
 
     if (!client) {

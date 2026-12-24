@@ -23,13 +23,24 @@ app.use("/api/auth", authRoutes);
 
 async function startServer() {
   try {
-    await mongoose.connect(process.env.MONGO_URL);
+    await mongoose.connect(process.env.MONGO_URL, {
+      serverSelectionTimeoutMS: 10000,
+    });
+
     console.log("mongodb connected");
+
     app.listen(process.env.PORT, () => {
       console.log(`Server started: http://localhost:${process.env.PORT}`);
     });
   } catch (error) {
-    console.error(error);
+    console.error("MongoDB connection failed:", error.message);
+
+    if (error.reason?.servers) {
+      for (const [address, server] of error.reason.servers) {
+        console.error("Server:", address);
+        console.error("Причина:", server.error?.message);
+      }
+    }
   }
 }
 
