@@ -1,9 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const savedToken = localStorage.getItem("token");
+const savedUser = localStorage.getItem("user");
+
 const initialState = {
-	user: null,
-	token: null,
-	isAuthenticated: false,
+	user: savedUser ? JSON.parse(savedUser) : null,
+	token: savedToken,
+	isAuthenticated: Boolean(savedToken && savedUser),
 };
 
 const authSlice = createSlice({

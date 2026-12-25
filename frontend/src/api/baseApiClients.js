@@ -4,7 +4,7 @@ export const baseApiClients = createApi({
 	reducerPath: "clientsApi",
 	tagTypes: ["Clients"],
 	baseQuery: fetchBaseQuery({
-		baseUrl: "http://localhost:5000/api",
+		baseUrl: "/api",
 		prepareHeaders: (headers, { getState }) => {
 			const token = getState().auth.token;
 

@@ -34,6 +34,17 @@ export function AuthForm() {
 
 		try {
 			const userData = await login(formData).unwrap();
+
+			localStorage.setItem("token", userData.token);
+			localStorage.setItem(
+				"user",
+				JSON.stringify({
+					id: userData.id,
+					email: userData.email,
+					name: userData.name,
+				}),
+			);
+
 			dispatch(setUser(userData));
 			navigate("/");
 		} catch (error) {

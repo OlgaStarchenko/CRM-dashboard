@@ -1,7 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const savedTheme = localStorage.getItem("isDark");
+
 const initialState = {
-	isDark: false,
+	isDark: savedTheme === "true",
 };
 
 const themeSlice = createSlice({
@@ -10,6 +12,7 @@ const themeSlice = createSlice({
 	reducers: {
 		toggleTheme: (state) => {
 			state.isDark = !state.isDark;
+			localStorage.setItem("isDark", state.isDark);
 		},
 	},
 });

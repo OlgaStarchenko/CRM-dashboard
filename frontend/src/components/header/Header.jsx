@@ -13,6 +13,9 @@ export function Header() {
 	const [, setIsDark] = useDarkTheme();
 
 	function handleLogout() {
+		localStorage.removeItem("token");
+		localStorage.removeItem("user");
+
 		dispatch(logout());
 
 		dispatch(baseApiLeads.util.resetApiState());
