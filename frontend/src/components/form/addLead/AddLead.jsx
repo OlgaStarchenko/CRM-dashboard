@@ -32,8 +32,6 @@ export function AddLead({ onSuccess }) {
 			...formData,
 			[name]: value,
 		});
-
-		console.log(formData);
 	}
 
 	async function handleSubmit(event) {
