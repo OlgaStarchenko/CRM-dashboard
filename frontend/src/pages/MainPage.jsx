@@ -27,7 +27,7 @@ export function MainPage() {
 				variant={"add"}
 				onClick={openAddForm}
 			/>
-			<h2>Последние три заявки</h2>
+			<h2 className={styles.main__title}>Последние три заявки</h2>
 			<Button
 				name={"Посмотреть все"}
 				variant={"add"}

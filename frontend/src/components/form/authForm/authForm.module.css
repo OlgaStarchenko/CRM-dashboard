@@ -14,7 +14,8 @@
 
 	font-size: 20px;
 }
-
+.input__password {
+}
 .error__message {
 	color: red;
 	margin-bottom: 10px;

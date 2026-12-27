@@ -10,10 +10,11 @@
 	border-radius: 50%;
 	border-left-color: transparent;
 	animation: loader 1s linear infinite;
+	z-index: 1000;
 }
 
 .light {
-	border-color: #222222;
+	border-color: #2563eb;
 	border-left-color: transparent;
 }
 

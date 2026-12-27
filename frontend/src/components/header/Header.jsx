@@ -7,10 +7,16 @@ import { useDarkTheme } from "../../utils/useDarkTheme";
 import { baseApiLeads } from "../../api/baseApiLeads";
 import { baseApiClients } from "../../api/baseApiClients";
 import { baseApiAuth } from "../../api/baseApiAuth";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+	faMoon,
+	faRightFromBracket,
+	faSun,
+} from "@fortawesome/free-solid-svg-icons";
 
 export function Header() {
 	const dispatch = useDispatch();
-	const [, setIsDark] = useDarkTheme();
+	const [isDark, setIsDark] = useDarkTheme();
 
 	function handleLogout() {
 		localStorage.removeItem("token");
@@ -81,20 +87,31 @@ export function Header() {
 
 				<div className={styles.header__menu__right}>
 					<ul className={styles.header__menu}>
-						<li>
+						<>
 							<Button
-								name={"Выйти"}
-								type="button"
-								variant="logout"
-								onClick={handleLogout}
-							/>
-							<Button
-								name={"Переключить тему"}
+								name={
+									isDark ? (
+										<FontAwesomeIcon icon={faSun} />
+									) : (
+										<FontAwesomeIcon icon={faMoon} />
+									)
+								}
 								type="button"
 								variant="logout"
 								onClick={setIsDark}
 							/>
-						</li>
+							<Button
+								name={
+									<FontAwesomeIcon
+										icon={faRightFromBracket}
+									/>
+								}
+
+								type="button"
+								variant="logout"
+								onClick={handleLogout}
+							/>
+						</>
 					</ul>
 				</div>
 			</div>

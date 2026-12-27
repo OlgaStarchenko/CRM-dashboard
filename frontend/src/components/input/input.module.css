@@ -1,6 +1,6 @@
 .div {
 	display: flex;
-	justify-content: space-between;
+	justify-content: flex-start;
 }
 .input {
 	margin: 5px 5px;
@@ -10,4 +10,17 @@
 .label {
 	margin: 5px 5px;
 	padding: 3px 5px;
+}
+.input__password {
+	position: relative;
+}
+
+.show__password {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	border: none;
+	background: transparent;
+	cursor: pointer;
 }

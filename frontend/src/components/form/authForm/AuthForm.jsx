@@ -1,14 +1,16 @@
+import styles from "./authForm.module.css";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import { useLoginMutation } from "../../../api/baseApiAuth";
 import { setUser } from "../../../redux/authSlice";
 import { Button } from "../../button/Button";
 import { Input } from "../../input/Input";
-import { useLoginMutation } from "../../../api/baseApiAuth";
-import { useNavigate } from "react-router-dom";
-import styles from "./authForm.module.css";
 import { Loader } from "./../../loader/Loader";
 
 export function AuthForm() {
+	const [showPassword, setShowPassword] = useState(false);
+
 	const [formData, setFormData] = useState({
 		email: "",
 		password: "",
@@ -56,6 +58,10 @@ export function AuthForm() {
 		navigate("/register");
 	}
 
+	function togglePassword() {
+		setShowPassword((prev) => !prev);
+	}
+
 	return (
 		<div className={styles.container}>
 			<form className={styles.form__container} onSubmit={handleSubmit}>
@@ -69,11 +75,13 @@ export function AuthForm() {
 				/>
 
 				<Input
-					type="password"
+					type={showPassword ? "text" : "password"}
 					name={"password"}
 					title={"Пароль"}
 					value={formData.password}
 					onChange={handleChange}
+					togglePassword={togglePassword}
+					showPassword={showPassword}
 				/>
 
 				{error && (

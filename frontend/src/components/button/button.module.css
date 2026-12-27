@@ -68,3 +68,14 @@
 .btn__back:hover {
 	background-color: rgba(216, 210, 210, 0.553);
 }
+.btn__showPassword {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+
+	color: black;
+	background-color: transparent;
+	border: none;
+	cursor: pointer;
+}
