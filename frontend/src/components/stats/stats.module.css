@@ -24,6 +24,11 @@
 	font-size: 20px;
 	font-weight: bold;
 }
+.card__amount__new {
+	color: blue;
+	font-size: 20px;
+	font-weight: bold;
+}
 .card__amount__in__progress {
 	color: red;
 	font-size: 20px;

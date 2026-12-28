@@ -14,6 +14,8 @@ export function RegisterForm() {
 		repeatPassword: "",
 	});
 
+	const [showPassword, setShowPassword] = useState(false);
+
 	const [register, { isLoading, error }] = useRegisterMutation();
 
 	const [errorMessage, setErrorMessage] = useState(null);
@@ -63,6 +65,10 @@ export function RegisterForm() {
 	function handleAuth() {
 		navigate("/auth");
 	}
+
+	function togglePassword() {
+		setShowPassword((prev) => !prev);
+	}
 	return (
 		<div className={styles.container}>
 			<form className={styles.form__container} onSubmit={handleSubmit}>
@@ -85,19 +91,23 @@ export function RegisterForm() {
 				/>
 
 				<Input
+					type={showPassword ? "text" : "password"}
 					name="password"
 					title="Пароль"
 					value={formData.password}
 					onChange={handleChange}
-					type="password"
+					showPassword={showPassword}
+					togglePassword={togglePassword}
 				/>
 
 				<Input
-					name="repeatPassword"
-					title="Повтор пароля"
-					value={formData.repeatPassword}
+					type={showPassword ? "text" : "password"}
+					name="password"
+					title="Пароль"
+					value={formData.password}
 					onChange={handleChange}
-					type="password"
+					showPassword={showPassword}
+					togglePassword={togglePassword}
 				/>
 
 				{error && (
