@@ -102,9 +102,9 @@ export function RegisterForm() {
 
 				<Input
 					type={showPassword ? "text" : "password"}
-					name="password"
-					title="Пароль"
-					value={formData.password}
+					name="repeatPassword"
+					title="Повторите пароль"
+					value={formData.repeatPassword}
 					onChange={handleChange}
 					showPassword={showPassword}
 					togglePassword={togglePassword}
