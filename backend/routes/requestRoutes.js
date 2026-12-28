@@ -70,7 +70,7 @@ router.get("/:id", async (req, res) => {
 
     if (!request) {
       return res.status(404).json({
-        message: "Заявка не найдена",
+        message: "Задача не найдена",
       });
     }
     res.json(request);
@@ -97,7 +97,7 @@ router.patch("/:id", async (req, res) => {
 
     if (!request) {
       return res.status(404).json({
-        message: "Заявка не найдена",
+        message: "Задача не найдена",
       });
     }
     res.json(request);
@@ -118,10 +118,10 @@ router.delete("/:id", async (req, res) => {
 
     if (!request) {
       return res.status(404).json({
-        message: "Заявка не найдена",
+        message: "Задача не найдена",
       });
     }
-    res.json({ message: "Заявка успешно удалена" });
+    res.json({ message: "Задача успешно удалена" });
   } catch (error) {
     res.status(500).json({
       message: "Ошибка удаления заявки",

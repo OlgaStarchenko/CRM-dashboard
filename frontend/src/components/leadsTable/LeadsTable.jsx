@@ -7,7 +7,7 @@ export function LeadsTable({ data, isLoading, error }) {
 		return <Loader />;
 	}
 	if (error) {
-		return <p>Не удалось загрузить заявки</p>;
+		return <p>Не удалось загрузить задачи</p>;
 	}
 
 	return (

@@ -1,8 +1,10 @@
+import styles from "../app.module.css";
 import { useParams } from "react-router-dom";
 import { useGetLeadByIdQuery } from "../api/baseApiLeads";
 import { Loader } from "./../components/loader/Loader";
 import { Header } from "./../components/header/Header";
 import { ItemLead } from "../components/itemLead/ItemLead";
+import { LeadNotFoundPage } from "./LeadNotFoundPage";
 
 export function LeadItemPage() {
 	const { id } = useParams();
@@ -13,7 +15,14 @@ export function LeadItemPage() {
 			<Header />
 
 			{isLoading && <Loader />}
-			{error && <p>Не удалось загрузить заявку</p>}
+			{error &&
+				(error?.status === 404 ? (
+					<LeadNotFoundPage />
+				) : (
+					<p className={styles.main__title}>
+						Не удалось загрузить задачу
+					</p>
+				))}
 
 			{data && <ItemLead data={data} />}
 		</div>

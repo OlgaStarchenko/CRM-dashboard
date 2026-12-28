@@ -59,7 +59,7 @@ export function Header() {
 									isActive ? styles.active : styles.link
 								}
 							>
-								Заявки
+								Задачи
 							</NavLink>
 						</li>
 						<li>

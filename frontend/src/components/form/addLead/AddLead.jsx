@@ -15,7 +15,7 @@ export function AddLead({ onSuccess }) {
 		clientId: "",
 	});
 
-	const [createLead, { isLoading, error }] = useCreateLeadMutation();
+	const [createLead, { isLoading }] = useCreateLeadMutation();
 	const [validationError, setValidationError] = useState(false);
 	const { data } = useGetClientsQuery();
 
@@ -47,7 +47,7 @@ export function AddLead({ onSuccess }) {
 			await createLead(formData).unwrap();
 			onSuccess();
 		} catch (error) {
-			setValidationError("Ошибка создания заявки:");
+			setValidationError("Ошибка создания задачи:");
 		}
 	}
 
