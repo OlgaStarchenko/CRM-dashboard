@@ -6,6 +6,7 @@ import { useCreateLeadMutation } from "../../../api/baseApiLeads";
 import { useGetClientsQuery } from "../../../api/baseApiClients";
 import { useState } from "react";
 import { statusOptions } from "./../../../utils/statusOptions";
+import { TextArea } from "../../textArea/TextArea";
 
 export function AddLead({ onSuccess }) {
 	const [formData, setFormData] = useState({
@@ -60,12 +61,13 @@ export function AddLead({ onSuccess }) {
 					value={formData.title}
 					onChange={handleOnChange}
 				/>
-				<Input
+				<TextArea
 					title={"Описание задачи"}
 					name={"description"}
 					value={formData.description}
 					onChange={handleOnChange}
-				/>
+				></TextArea>
+
 				<div className={styles.client__options}>
 					<Select
 						title={"Клиент"}

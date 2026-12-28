@@ -25,7 +25,12 @@ export default function Modal({ children, title, onClose, hidden = false }) {
 			}}
 		>
 			<div className={styles.btn__container}>
-				<Button onClick={onClose} type="button" name={"X"} />
+				<Button
+					variant={"close"}
+					onClick={onClose}
+					type="button"
+					name={"X"}
+				/>
 			</div>
 			<h2 className={styles.title}>{title}</h2>
 

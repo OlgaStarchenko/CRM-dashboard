@@ -11,6 +11,7 @@ import { statusOptions } from "./../../utils/statusOptions";
 import { Loader } from "./../loader/Loader";
 import { Input } from "./../input/Input";
 import { getStatusLabel } from "./../../utils/getStatusLabel";
+import { TextArea } from "./../textArea/TextArea";
 
 export function ItemLead({ data }) {
 	const [isEditing, setIsEditing] = useState(false);
@@ -92,12 +93,12 @@ export function ItemLead({ data }) {
 							onChange={handleChange}
 						/>
 
-						<Input
-							title="Описание"
-							name="description"
+						<TextArea
+							title={"Описание задачи"}
+							name={"description"}
 							value={formData.description}
 							onChange={handleChange}
-						/>
+						></TextArea>
 
 						<Select
 							title="Статус"
