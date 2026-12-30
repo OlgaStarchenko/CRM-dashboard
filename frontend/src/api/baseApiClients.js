@@ -1,20 +1,10 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "./baseQuery";
 
 export const baseApiClients = createApi({
 	reducerPath: "clientsApi",
 	tagTypes: ["Clients"],
-	baseQuery: fetchBaseQuery({
-		baseUrl: "/api",
-		prepareHeaders: (headers, { getState }) => {
-			const token = getState().auth.token;
-
-			if (token) {
-				headers.set("Authorization", `Bearer ${token}`);
-			}
-
-			return headers;
-		},
-	}),
+	baseQuery,
 	endpoints: (builder) => ({
 		getClients: builder.query({
 			query: () => "/clients",

@@ -51,7 +51,7 @@ export function ItemLead({ data }) {
 
 	async function handleSave() {
 		try {
-			const updatedLead = await updateLead({
+			await updateLead({
 				id: data._id,
 				...formData,
 			}).unwrap();
